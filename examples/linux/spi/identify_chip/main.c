@@ -77,9 +77,13 @@ int main(void)
     }
 
     device.spi_speed = 5000000;  // 5 MHz (change if needed).
-    device.gpio_cs_num = 25;     // GPIO 25 as on RPi shield.
+#ifdef LT_USBARMORY
+    device.gpio_cs_num = 26;
+#else
+    device.gpio_cs_num = 25;  // GPIO 25 as on RPi shield.
 #if LT_USE_INT_PIN
     device.gpio_int_num = 5;  // GPIO 5 as on RPi shield.
+#endif
 #endif
     lt_handle.l2.device = &device;
 
