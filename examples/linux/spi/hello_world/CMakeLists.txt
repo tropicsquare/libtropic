@@ -26,6 +26,10 @@ if (NOT DEFINED LT_SPI_DEV_PATH)
 endif()
 message(STATUS "Using SPI device: ${LT_SPI_DEV_PATH}. You can change it by passing -DLT_SPI_DEV_PATH=<path> to cmake.")
 
+if (DEFINED LT_USBARMORY)
+    set(LT_GPIO_DEV_PATH "/dev/gpiochip2")
+endif()
+
 if (NOT DEFINED LT_GPIO_DEV_PATH)
     set(LT_GPIO_DEV_PATH "/dev/gpiochip0" CACHE STRING "Path to the GPIO device that provides the TROPIC01's interrupt (INT) and Chip Select (CS) line.")
 endif()
@@ -107,6 +111,7 @@ set(SOURCES
 add_executable(${CMAKE_PROJECT_NAME} ${SOURCES})
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE LT_SPI_DEV_PATH=\"${LT_SPI_DEV_PATH}\")
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE LT_GPIO_DEV_PATH=\"${LT_GPIO_DEV_PATH}\")
+target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE LT_USBARMORY=\"${LT_USBARMORY}\")
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE LT_USE_SH0_ENG_SAMPLE=${LT_USE_SH0_ENG_SAMPLE})
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE LT_USE_SH0_PROD0=${LT_USE_SH0_PROD0})
 target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE tropic)
